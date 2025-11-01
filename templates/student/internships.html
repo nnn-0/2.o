@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Explore Internships - StudentSmart{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">Explore Internship Opportunities</h2>
+    
+    {% if internships %}
+        {% for internship in internships %}
+        <div class="internship-card">
+            <div class="internship-header">
+                <div>
+                    <h4 class="internship-title">{{ internship.title }}</h4>
+                    <p class="internship-company"><i class="fas fa-building"></i> {{ internship.company }}</p>
+                </div>
+                <span class="badge badge-success">Active</span>
+            </div>
+            <div class="internship-meta">
+                {% if internship.location %}
+                <div class="internship-meta-item">
+                    <i class="fas fa-map-marker-alt"></i> {{ internship.location }}
+                </div>
+                {% endif %}
+                {% if internship.duration %}
+                <div class="internship-meta-item">
+                    <i class="fas fa-clock"></i> {{ internship.duration }}
+                </div>
+                {% endif %}
+                {% if internship.stipend %}
+                <div class="internship-meta-item">
+                    <i class="fas fa-rupee-sign"></i> {{ internship.stipend }}
+                </div>
+                {% endif %}
+                {% if internship.type %}
+                <div class="internship-meta-item">
+                    <i class="fas fa-briefcase"></i> {{ internship.type }}
+                </div>
+                {% endif %}
+                {% if internship.deadline %}
+                <div class="internship-meta-item">
+                    <i class="fas fa-calendar"></i> Apply by {{ internship.deadline }}
+                </div>
+                {% endif %}
+            </div>
+            <p class="text-muted">{{ internship.description[:200] }}...</p>
+            <a href="{{ url_for('internship_detail', id=internship.id) }}" class="btn btn-primary">
+                View Details & Apply <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-briefcase fa-3x text-muted mb-3"></i>
+            <p class="text-muted">No internships available at the moment. Check back soon!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

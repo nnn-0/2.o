@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile - StudentSmart{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">Edit Profile</h2>
+    
+    <div class="card shadow-sm border-0" style="border-radius: 12px;">
+        <div class="card-body p-4">
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone" name="phone" value="{{ current_user.profile.phone or '' }}">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="college" class="form-label">College/University</label>
+                        <input type="text" class="form-control" id="college" name="college" value="{{ current_user.profile.college or '' }}">
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="state" class="form-label">State</label>
+                        <input type="text" class="form-control" id="state" name="state" value="{{ current_user.profile.state or '' }}">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="city" class="form-label">City</label>
+                        <input type="text" class="form-control" id="city" name="city" value="{{ current_user.profile.city or '' }}">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="bio" class="form-label">Professional Bio</label>
+                    <textarea class="form-control" id="bio" name="bio" rows="4">{{ current_user.profile.bio or '' }}</textarea>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="linkedin_url" class="form-label">LinkedIn URL</label>
+                    <input type="url" class="form-control" id="linkedin_url" name="linkedin_url" value="{{ current_user.profile.linkedin_url or '' }}">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="github_url" class="form-label">GitHub URL</label>
+                    <input type="url" class="form-control" id="github_url" name="github_url" value="{{ current_user.profile.github_url or '' }}">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="portfolio_url" class="form-label">Portfolio URL</label>
+                    <input type="url" class="form-control" id="portfolio_url" name="portfolio_url" value="{{ current_user.profile.portfolio_url or '' }}">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="availability" class="form-label">Availability</label>
+                    <select class="form-select" id="availability" name="availability">
+                        <option value="Immediate" {% if current_user.profile.availability == 'Immediate' %}selected{% endif %}>Immediate</option>
+                        <option value="Within 1 month" {% if current_user.profile.availability == 'Within 1 month' %}selected{% endif %}>Within 1 month</option>
+                        <option value="Within 2 months" {% if current_user.profile.availability == 'Within 2 months' %}selected{% endif %}>Within 2 months</option>
+                        <option value="Within 3 months" {% if current_user.profile.availability == 'Within 3 months' %}selected{% endif %}>Within 3 months</option>
+                        <option value="Not available" {% if current_user.profile.availability == 'Not available' %}selected{% endif %}>Not available</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="profile_photo" class="form-label">Update Profile Photo</label>
+                    <input type="file" class="form-control" id="profile_photo" name="profile_photo" accept="image/*">
+                </div>
+                
+                <div class="d-flex justify-content-between">
+                    <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Onboarding - Education{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="onboarding-steps mb-5">
+        <div class="onboarding-step completed">
+            <div class="onboarding-step-circle"><i class="fas fa-check"></i></div>
+            <small>Personal Info</small>
+        </div>
+        <div class="onboarding-step active">
+            <div class="onboarding-step-circle">2</div>
+            <small>Education</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">3</div>
+            <small>Experience</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">4</div>
+            <small>Skills</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">5</div>
+            <small>Complete</small>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0" style="border-radius: 12px;">
+                <div class="card-body p-5">
+                    <h3 class="mb-1">Education History</h3>
+                    <p class="text-muted mb-4">Add your educational qualifications</p>
+                    
+                    <form method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <div id="education-container">
+                            <div class="education-entry mb-4 p-3" style="background: var(--bg-light); border-radius: 8px;">
+                                <div class="mb-3">
+                                    <label class="form-label">Institution*</label>
+                                    <input type="text" class="form-control" name="institution[]" required>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Degree*</label>
+                                        <input type="text" class="form-control" name="degree[]" placeholder="e.g., B.Tech" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Field of Study*</label>
+                                        <input type="text" class="form-control" name="field_of_study[]" placeholder="e.g., Computer Science" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Start Date</label>
+                                        <input type="text" class="form-control" name="edu_start_date[]" placeholder="2020">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">End Date</label>
+                                        <input type="text" class="form-control" name="edu_end_date[]" placeholder="2024">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Grade/GPA</label>
+                                        <input type="text" class="form-control" name="grade[]" placeholder="8.5/10">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="btn btn-outline-primary mb-4" onclick="addEducation()">
+                            <i class="fas fa-plus"></i> Add Another Education
+                        </button>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('onboarding_step1') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Next: Experience <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function addEducation() {
+    const container = document.getElementById('education-container');
+    const newEntry = `
+        <div class="education-entry mb-4 p-3" style="background: var(--bg-light); border-radius: 8px;">
+            <div class="mb-3">
+                <label class="form-label">Institution*</label>
+                <input type="text" class="form-control" name="institution[]" required>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Degree*</label>
+                    <input type="text" class="form-control" name="degree[]" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Field of Study*</label>
+                    <input type="text" class="form-control" name="field_of_study[]" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Start Date</label>
+                    <input type="text" class="form-control" name="edu_start_date[]">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">End Date</label>
+                    <input type="text" class="form-control" name="edu_end_date[]">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Grade/GPA</label>
+                    <input type="text" class="form-control" name="grade[]">
+                </div>
+            </div>
+        </div>
+    `;
+    container.insertAdjacentHTML('beforeend', newEntry);
+}
+</script>
+{% endblock %}

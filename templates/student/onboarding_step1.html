@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Onboarding - Personal Info{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="onboarding-steps mb-5">
+        <div class="onboarding-step active">
+            <div class="onboarding-step-circle">1</div>
+            <small>Personal Info</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">2</div>
+            <small>Education</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">3</div>
+            <small>Experience</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">4</div>
+            <small>Skills</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">5</div>
+            <small>Complete</small>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0" style="border-radius: 12px;">
+                <div class="card-body p-5">
+                    <h3 class="mb-4">Tell us about yourself</h3>
+                    <form method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number*</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="college" class="form-label">College/University*</label>
+                                <input type="text" class="form-control" id="college" name="college" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="state" class="form-label">State*</label>
+                                <input type="text" class="form-control" id="state" name="state" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="city" class="form-label">City*</label>
+                                <input type="text" class="form-control" id="city" name="city" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="bio" class="form-label">Professional Bio*</label>
+                            <textarea class="form-control" id="bio" name="bio" rows="4" required placeholder="Tell us about your background, interests, and goals..."></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="linkedin_url" class="form-label">LinkedIn URL</label>
+                            <input type="url" class="form-control" id="linkedin_url" name="linkedin_url" placeholder="https://linkedin.com/in/yourprofile">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="github_url" class="form-label">GitHub URL</label>
+                            <input type="url" class="form-control" id="github_url" name="github_url" placeholder="https://github.com/yourusername">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="portfolio_url" class="form-label">Portfolio URL</label>
+                            <input type="url" class="form-control" id="portfolio_url" name="portfolio_url" placeholder="https://yourportfolio.com">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="availability" class="form-label">Availability*</label>
+                            <select class="form-select" id="availability" name="availability" required>
+                                <option value="">Select availability</option>
+                                <option value="Immediate">Immediate</option>
+                                <option value="Within 1 month">Within 1 month</option>
+                                <option value="Within 2 months">Within 2 months</option>
+                                <option value="Within 3 months">Within 3 months</option>
+                                <option value="Not available">Not available currently</option>
+                            </select>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                Next: Education <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <h1>Hire the Top 3% of Student Talent</h1>
+        <p class="lead">StudentSmart is an exclusive network of the top students, developers, designers, and aspiring professionals ready to make an impact.</p>
+        <div class="cta-buttons mt-4">
+            {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('student_register') }}" class="btn btn-light btn-lg me-3">
+                    <i class="fas fa-user-plus"></i> Join as Student
+                </a>
+                <a href="{{ url_for('student_login') }}" class="btn btn-outline-light btn-lg me-3">
+                    <i class="fas fa-sign-in-alt"></i> Student Login
+                </a>
+            {% else %}
+                {% if current_user.role == 'student' %}
+                    <a href="{{ url_for('student_dashboard') }}" class="btn btn-light btn-lg me-3">
+                        Go to Dashboard
+                    </a>
+                {% endif %}
+            {% endif %}
+            <a href="{{ url_for('internships') }}" class="btn btn-outline-light btn-lg">
+                Explore Opportunities
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if featured_students %}
+<section class="container my-5">
+    <h2 class="section-title">Featured Top Talent</h2>
+    <p class="section-subtitle">Meet some of our verified student professionals</p>
+    
+    <div class="talent-grid">
+        {% for profile in featured_students %}
+        <a href="{{ url_for('student_profile', user_id=profile.user.id) }}" class="talent-card">
+            <div class="talent-card-img">
+                {% if profile.profile_photo %}
+                    <img src="{{ url_for('static', filename=profile.profile_photo) }}" alt="{{ profile.user.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                {% else %}
+                    {{ profile.user.name[:1] }}
+                {% endif %}
+            </div>
+            <div class="talent-card-body">
+                <span class="talent-badge">Verified Expert</span>
+                <h5>{{ profile.user.name }}</h5>
+                {% if profile.skills %}
+                    <p class="talent-role">{{ profile.skills[0].name }}</p>
+                {% endif %}
+                {% if profile.college %}
+                    <p class="talent-company">
+                        <i class="fas fa-university"></i> {{ profile.college }}
+                    </p>
+                {% endif %}
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if internships %}
+<section class="container my-5">
+    <h2 class="section-title">Latest Internship Opportunities</h2>
+    <p class="section-subtitle">Explore exciting opportunities from top companies</p>
+    
+    <div class="row">
+        {% for internship in internships %}
+        <div class="col-md-6 mb-4">
+            <div class="internship-card">
+                <div class="internship-header">
+                    <div>
+                        <h4 class="internship-title">{{ internship.title }}</h4>
+                        <p class="internship-company"><i class="fas fa-building"></i> {{ internship.company }}</p>
+                    </div>
+                    <span class="badge badge-success">Active</span>
+                </div>
+                <div class="internship-meta">
+                    {% if internship.location %}
+                    <div class="internship-meta-item">
+                        <i class="fas fa-map-marker-alt"></i> {{ internship.location }}
+                    </div>
+                    {% endif %}
+                    {% if internship.duration %}
+                    <div class="internship-meta-item">
+                        <i class="fas fa-clock"></i> {{ internship.duration }}
+                    </div>
+                    {% endif %}
+                    {% if internship.stipend %}
+                    <div class="internship-meta-item">
+                        <i class="fas fa-rupee-sign"></i> {{ internship.stipend }}
+                    </div>
+                    {% endif %}
+                </div>
+                <p class="text-muted">{{ internship.description[:150] }}...</p>
+                <a href="{{ url_for('internship_detail', id=internship.id) }}" class="btn btn-primary btn-sm">
+                    View Details <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{{ url_for('internships') }}" class="btn btn-outline-primary btn-lg">
+            View All Internships
+        </a>
+    </div>
+</section>
+{% endif %}
+
+<section class="container my-5">
+    <h2 class="section-title">Why StudentSmart?</h2>
+    <div class="row mt-5">
+        <div class="col-md-4 text-center mb-4">
+            <div class="mb-3">
+                <i class="fas fa-user-check fa-3x" style="color: var(--primary-color);"></i>
+            </div>
+            <h4>Top 3% Talent</h4>
+            <p class="text-muted">We rigorously screen and verify every student profile to ensure quality</p>
+        </div>
+        <div class="col-md-4 text-center mb-4">
+            <div class="mb-3">
+                <i class="fas fa-rocket fa-3x" style="color: var(--primary-color);"></i>
+            </div>
+            <h4>Fast Matching</h4>
+            <p class="text-muted">Get matched with opportunities that fit your skills and aspirations</p>
+        </div>
+        <div class="col-md-4 text-center mb-4">
+            <div class="mb-3">
+                <i class="fas fa-shield-alt fa-3x" style="color: var(--primary-color);"></i>
+            </div>
+            <h4>Trusted Platform</h4>
+            <p class="text-muted">Secure, professional, and built for student success</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
